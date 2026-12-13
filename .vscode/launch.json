@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Play chess",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Chess App/main.py",
+            "cwd": "${workspaceFolder}/Chess App",
+            "python": "${workspaceFolder}/Chess App/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/Chess App/.venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true
+}
