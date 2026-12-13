@@ -52,6 +52,7 @@ def read_releases(releases):
         if release.get("draft"):
             continue
         version = release["tag_name"].removeprefix("v")
+        offered = []
         for asset in release.get("assets", []):
             file = Path(asset["name"]).name
             lower = file.lower()
@@ -66,8 +67,9 @@ def read_releases(releases):
                 name, about = file, "Saved to Downloads."
             digest = asset.get("digest") or ""
             sha256 = digest.removeprefix("sha256:") if digest.startswith("sha256:") else None
-            found.append(Download(version, name, about, file, asset["browser_download_url"],
-                                  asset.get("size", 0), sha256, installs))
+            offered.append(Download(version, name, about, file, asset["browser_download_url"],
+                                    asset.get("size", 0), sha256, installs))
+        found += sorted(offered, key=lambda download: not download.installs)  # the Windows app first
         found.append(Download(version, "Source code", "For programmers. Saved to Downloads.",
                               f"Chess-{Path(version).name}-source.zip",
                               f"https://github.com/{REPO}/archive/refs/tags/{release['tag_name']}.zip", 0, None, False))

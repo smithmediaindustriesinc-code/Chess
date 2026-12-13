@@ -34,8 +34,8 @@ def asset(name, data=b"data"):
 
 
 RELEASES = [
-    {"tag_name": "v1.2", "assets": [asset("Chess-Windows.zip", GOOD), asset("Chess-Installer.exe"),
-                                    asset("Chess-Android.apk"), asset("notes.txt")]},
+    {"tag_name": "v1.2", "assets": [asset("Chess-Android.apk"), asset("Chess-Installer.exe"),
+                                    asset("Chess-Windows.zip", GOOD), asset("notes.txt")]},
     {"tag_name": "v9", "draft": True, "assets": [asset("secret.zip")]},
     {"tag_name": "v1.1", "assets": []},
 ]
